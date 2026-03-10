@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banker's Algorithm Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Banker's Algorithm Simulator</h1>
+            <p class="subtitle">Deadlock Avoidance in Operating Systems</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" onclick="switchTab('safety')">Safety Algorithm</button>
+            <button class="tab-btn" onclick="switchTab('request')">Resource Request Algorithm</button>
+        </div>
+
+        <!-- Safety Algorithm Tab -->
+        <div id="safety" class="tab-content active">
+            <div class="input-section">
+                <h2>Safety Algorithm</h2>
+                <p class="description">Check if the system is in a safe state and display the safe sequence.</p>
+
+                <div class="input-group">
+                    <label for="safetyProcesses">Number of Processes (n):</label>
+                    <input type="number" id="safetyProcesses" min="1" max="10" value="3">
+                </div>
+
+                <div class="input-group">
+                    <label for="safetyResources">Number of Resource Types (m):</label>
+                    <input type="number" id="safetyResources" min="1" max="5" value="3">
+                </div>
+
+                <button class="btn-primary" onclick="generateSafetyInputFields()">Generate Input Fields</button>
+
+                <div id="safetyMatricesContainer"></div>
+
+                <button class="btn-execute" onclick="executeSafetyAlgorithm()">Check Safety</button>
+            </div>
+
+            <div id="safetyOutput" class="output-section hidden">
+                <h3>Results</h3>
+                <div id="safetyResult" class="result-box"></div>
+            </div>
+        </div>
+
+        <!-- Resource Request Algorithm Tab -->
+        <div id="request" class="tab-content">
+            <div class="input-section">
+                <h2>Resource Request Algorithm</h2>
+                <p class="description">Verify if a resource request will keep the system in a safe state.</p>
+
+                <div class="input-group">
+                    <label for="requestProcesses">Number of Processes (n):</label>
+                    <input type="number" id="requestProcesses" min="1" max="10" value="3">
+                </div>
+
+                <div class="input-group">
+                    <label for="requestResources">Number of Resource Types (m):</label>
+                    <input type="number" id="requestResources" min="1" max="5" value="3">
+                </div>
+
+                <button class="btn-primary" onclick="generateRequestInputFields()">Generate Input Fields</button>
+
+                <div id="requestMatricesContainer"></div>
+
+                <div id="requestInputContainer" class="hidden">
+                    <h3 style="margin-top: 20px;">Resource Request</h3>
+                    <div class="input-group">
+                        <label for="requestProcessId">Process ID:</label>
+                        <input type="number" id="requestProcessId" min="0" value="0">
+                    </div>
+                    <div id="requestResourcesContainer"></div>
+                </div>
+
+                <button class="btn-execute" onclick="executeRequestAlgorithm()">Check Request</button>
+            </div>
+
+            <div id="requestOutput" class="output-section hidden">
+                <h3>Results</h3>
+                <div id="requestResult" class="result-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
